@@ -137,7 +137,7 @@ for n in (20, 50):
     axes[1].set_title("невязка")
     axes[1].grid(True, alpha=0.3)
     plt.tight_layout()
-    path = f"hw-11-n{n}.png"
+    path = f"screenshots/hw-11-n{n}.png"
     fig.savefig(path, dpi=120, bbox_inches="tight")
     plt.close(fig)
     print("График сохранён:", path)
@@ -167,7 +167,7 @@ print("\nДо перестановки")
 bad_before = print_dominance(A, "как задано")
 x1, j1, st1 = jacobi(A, b, x0=np.zeros(4), eps=1e-10, max_iter=500)
 print(f"эксперимент 1: итераций = {len(j1)}, статус = {st1}, последняя невязка = {j1[-1]['residual']:.3e}")
-plot_convergence(j1, "hw-11-exp1.png")
+plot_convergence(j1, "screenshots/hw-11-exp1.png")
 
 order = [1, 0, 3, 2]
 Ap = A[order]
@@ -178,7 +178,7 @@ x2, j2, st2 = jacobi(Ap, bp, x0=np.zeros(4), eps=1e-10, max_iter=500)
 print(f"эксперимент 2: итераций = {len(j2)}, статус = {st2}, последняя невязка = {j2[-1]['residual']:.3e}")
 print("решение:", np.round(x2, 6))
 print("NumPy:  ", np.round(np.linalg.solve(Ap, bp), 6))
-plot_convergence(j2, "hw-11-exp2.png")
+plot_convergence(j2, "screenshots/hw-11-exp2.png")
 
 print("\nэксперимент 3")
 print("x0            итераций  статус")

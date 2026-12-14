@@ -1,4 +1,7 @@
 import math
+import os
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 print("hw-1.01")
 
@@ -175,8 +178,8 @@ ax.set_title("1 - cos x при малых x")
 ax.legend()
 ax.grid(True, which="both", alpha=0.2)
 plt.tight_layout()
-fig.savefig("hw-1.06.png", dpi=150, bbox_inches="tight")
-print("График сохранён: hw-1.06.png")
+fig.savefig("screenshots/hw-1.06.png", dpi=150, bbox_inches="tight")
+print("График сохранён: screenshots/hw-1.06.png")
 if crossed is None:
     print("На этих x ошибка плохого способа ещё не превысила 1%.")
 else:
@@ -289,8 +292,8 @@ ax.set_title("Сумма 1/k")
 ax.legend()
 ax.grid(True, which="both", alpha=0.2)
 plt.tight_layout()
-fig.savefig("hw-1.09.png", dpi=150, bbox_inches="tight")
-print("График сохранён: hw-1.09.png")
+fig.savefig("screenshots/hw-1.09.png", dpi=150, bbox_inches="tight")
+print("График сохранён: screenshots/hw-1.09.png")
 
 import math
 
@@ -418,8 +421,8 @@ ax.set_title("sqrt(x+1) - sqrt(x)")
 ax.legend()
 ax.grid(True, which="both", alpha=0.2)
 plt.tight_layout()
-fig.savefig("hw-1.12.png", dpi=150, bbox_inches="tight")
-print("График сохранён: hw-1.12.png")
+fig.savefig("screenshots/hw-1.12.png", dpi=150, bbox_inches="tight")
+print("График сохранён: screenshots/hw-1.12.png")
 
 import math
 import random

@@ -1,4 +1,7 @@
+import os
 import timeit
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 import matplotlib
 
@@ -70,9 +73,9 @@ ax.set_yscale("log")
 ax.legend(fontsize=11)
 ax.grid(True, which="both", alpha=0.2)
 plt.tight_layout()
-fig.savefig("hw-6.01.png", dpi=150, bbox_inches="tight")
+fig.savefig("screenshots/hw-6.01.png", dpi=150, bbox_inches="tight")
 print()
-print("График сохранён: hw-6.01.png")
+print("График сохранён: screenshots/hw-6.01.png")
 
 import timeit
 import tracemalloc
@@ -138,8 +141,8 @@ ax2.legend()
 ax2.grid(True, axis="y", alpha=0.3)
 
 plt.tight_layout()
-fig.savefig("hw-6.02.png", dpi=150, bbox_inches="tight")
-print("График сохранён: hw-6.02.png")
+fig.savefig("screenshots/hw-6.02.png", dpi=150, bbox_inches="tight")
+print("График сохранён: screenshots/hw-6.02.png")
 
 print()
 print('Пиковая память у цикла с append, у list comprehension и у map почти одинаковая. Все три способа в конце держат один и тот же список из N целых чисел, а короткие промежуточные вызовы почти не влияют на пик. Память здесь определяется результатом, а не способом, которым список собрали.\n\nList comprehension быстрее цикла с append, потому что квадраты собираются внутри цикла на уровне C. В ручном цикле метод append вызывается N раз, и на этом теряется время.\n\nmap вместе с lambda обычно медленнее comprehension. Для каждого числа отдельно вызывается lambda, и эти вызовы дороже, чем тело comprehension.\n\nЕсли вместо списка сделать генератор (i*i for i in range(N)), пиковая память упадёт почти до константы. Числа не хранятся все сразу, а считаются по одному, когда их просят. Время полного прохода при этом останется сравнимым с обычным циклом, потому что генератор тоже идёт по элементам в Python.')
